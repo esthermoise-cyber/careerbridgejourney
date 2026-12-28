@@ -4,6 +4,9 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # Public client values for the live Supabase project (also visible in the built site). Not secrets.
+  VITE_SUPABASE_URL = "https://xdutmdveirirrvwnpwhv.supabase.co"
+  VITE_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhkdXRtZHZlaXJpcnJ2d25wd2h2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQzNzU4NDIsImV4cCI6MjEwOTk1MTg0Mn0.wd11J9oO1Xz2p90hWs_HP6KA8_KsRt0s6eRLRpTLJNI"
 
 # Redirects and security headers live in public/_redirects and public/_headers
 # so they apply to every kind of deploy.
