@@ -5,8 +5,8 @@ import { Link, navigate } from '../lib/router'
 import { Check, ErrorNote, Field, Logo } from '../components/ui'
 import { CONSENTS } from '../data/community'
 
-/** Public contact address shown before sign-up. Change it here only. */
-export const SUPPORT_EMAIL = 'cmsupport@careerbridgejourney.com'
+/** Public contact address shown before sign-up. Leave empty to hide it. Change it here only. */
+export const SUPPORT_EMAIL: string = ''
 
 /** Scrolls to the sign-up form and puts the cursor in its first field. */
 function goToJoin() {
@@ -28,7 +28,7 @@ function Shell({ children, cta = true }: { children: ReactNode; cta?: boolean })
         <Logo size={30} />
         <p className="tagline">Explore · Learn · Prepare · Advance</p>
         <nav><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/signin">Sign in</Link></nav>
-        <p className="contact">Questions before you join? Email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></p>
+        {SUPPORT_EMAIL && <p className="contact">Questions before you join? Email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></p>}
         <p className="tiny">© {new Date().getFullYear()} CareerBridge Journey. Free to use. Educational planning tool; not an admission, licensing or employment guarantee.</p>
       </footer>
     </div>
@@ -229,7 +229,7 @@ export function Legal({ kind }: { kind: 'privacy' | 'terms' }) {
         <ul><li><b>Export:</b> download everything in your plan from Profile → Your data.</li><li><b>Delete:</b> permanently delete your account and data from Profile → Your data.</li><li><b>Preferences:</b> change email choices and leaderboard visibility at any time.</li></ul>
         <h2>Important</h2>
         <p>Do not enter patient information or other people’s confidential information anywhere in the app. CareerBridge Journey is intended for adults and for students aged 16 and over.</p>
-        <h2>Contact</h2><p>Questions or requests: signed-in members can use Profile → Contact us. Anyone can also email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</p>
+        <h2>Contact</h2><p>Questions or requests: signed-in members can use Profile → Contact us.{SUPPORT_EMAIL && <> Anyone can also email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</>}</p>
       </> : <>
         <h1>Terms of Use</h1><p className="muted">Effective November 19, 2026</p>
         <p>By creating an account you agree to these terms.</p>
