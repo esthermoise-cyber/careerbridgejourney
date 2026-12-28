@@ -245,3 +245,11 @@ td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: to
 @media (min-width: 640px) { .modal-back { align-items: center; padding: 20px; } .modal { border-radius: 22px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 @media print { .side, .tabs, .topbar { display: none !important; } .main { margin: 0 !important; } }
+
+/* Public page polish */
+.pub-foot p.tagline { color: var(--muted); font-weight: 500; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
+.pub-foot p.contact { font-family: var(--body); font-weight: 400; color: var(--muted); margin: 0 0 12px; }
+.nurse-callout { background: #F2F7FF; border: 1px solid #D5E2F7; border-left: 5px solid var(--green); border-radius: 18px; padding: 18px 20px; margin: 18px 0 22px; }
+.nurse-callout .eyebrow { margin: 0 0 4px; }
+.nurse-callout h2 { font-size: 1.3rem; margin: 0 0 6px; }
+.nurse-callout p { margin: 0 0 14px; color: var(--ink); }

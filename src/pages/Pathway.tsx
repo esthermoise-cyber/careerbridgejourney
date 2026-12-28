@@ -6,6 +6,12 @@ import { PATHWAYS, PHASES, TRACKS, pathwayById, type Phase } from '../data/pathw
 import { buildMilestones, download, feasibility, fmtDate, pathProgress, uid } from '../lib/progress'
 import type { Milestone } from '../lib/types'
 
+/** Official lookups shown under matching steps. Same sources as the "Choosing a program you can trust" guide. */
+const STEP_LINKS: Record<string, [string, string][]> = {
+  'Confirm accreditation': [['ACEN accredited nursing programs', 'https://www.acenursing.org/search-programs'], ['CCNE accredited programs', 'https://www.aacnnursing.org/ccne-accreditation']],
+  'Check accreditation': [['U.S. Dept. of Education accreditation database', 'https://ope.ed.gov/dapip/']],
+}
+
 export default function Pathway() {
   const { ws, update, toast, setProfile } = useApp()
   const [openId, setOpenId] = useState('')
@@ -64,6 +70,7 @@ export default function Pathway() {
                   </div>
                   {openId === m.id && <div className="step-more">
                     {m.detail && <p className="muted">{m.detail}</p>}
+                    {!m.custom && STEP_LINKS[m.title] && <p className="tiny">{STEP_LINKS[m.title].map(([t, u], i) => <span key={u}>{i > 0 && ' · '}<a href={u} target="_blank" rel="noopener noreferrer">{t}</a></span>)}</p>}
                     <div className="row wrap">
                       <Field label="Due date"><input type="date" value={m.due ?? ''} onChange={e => patch(m.id, x => { x.due = e.target.value || undefined })} /></Field>
                       {m.custom && <button className="btn ghost sm danger" onClick={() => update(w => { w.milestones = w.milestones.filter(x => x.id !== m.id) })}><Trash2 size={16} /> Remove</button>}

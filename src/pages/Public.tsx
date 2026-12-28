@@ -5,6 +5,17 @@ import { Link, navigate } from '../lib/router'
 import { Check, ErrorNote, Field, Logo } from '../components/ui'
 import { CONSENTS } from '../data/community'
 
+/** Public contact address shown before sign-up. Leave empty to hide it. Change it here only. */
+export const SUPPORT_EMAIL: string = ''
+
+/** Scrolls to the sign-up form and puts the cursor in its first field. */
+function goToJoin() {
+  const form = document.getElementById('join')
+  if (!form) return
+  form.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  window.setTimeout(() => form.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true }), 500)
+}
+
 function Shell({ children, cta = true }: { children: ReactNode; cta?: boolean }) {
   return (
     <div className="public">
@@ -15,8 +26,9 @@ function Shell({ children, cta = true }: { children: ReactNode; cta?: boolean })
       {children}
       <footer className="pub-foot">
         <Logo size={30} />
-        <p>Explore &nbsp;|&nbsp; Learn &nbsp;|&nbsp; Prepare &nbsp;|&nbsp; Advance</p>
+        <p className="tagline">Explore · Learn · Prepare · Advance</p>
         <nav><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/signin">Sign in</Link></nav>
+        {SUPPORT_EMAIL && <p className="contact">Questions before you join? Email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></p>}
         <p className="tiny">© {new Date().getFullYear()} CareerBridge Journey. Free to use. Educational planning tool; not an admission, licensing or employment guarantee.</p>
       </footer>
     </div>
@@ -92,7 +104,13 @@ export function Landing() {
             <li>Progress you can see, one step at a time</li>
             <li>A community that wants you to win</li>
           </ul>
-          <img className="hero-img" src="/people.jpg" alt="People from many careers: construction, business, culinary, technology and nursing" width={1080} height={364} />
+          <aside className="nurse-callout" aria-label="For nurses">
+            <p className="eyebrow">For nurses</p>
+            <h2>Going from RN to BSN?</h2>
+            <p>Get a free, step by step RN to BSN plan you can fit around your shifts: confirm accreditation, compare total cost, ask about employer tuition support and check off each step as you go.</p>
+            <button type="button" className="btn" onClick={goToJoin}>Start my RN to BSN plan <ArrowRight size={18} /></button>
+          </aside>
+          <img className="hero-img" src="/people.jpg" alt="People from many careers: construction, business, culinary, technology and nursing" width={1016} height={364} />
         </div>
         <SignUpForm />
       </section>
@@ -110,7 +128,7 @@ export function Landing() {
           <div className="card pad track t-green"><h3>Careers & Education</h3><p>Find your direction · Change careers · Certifications and trades · Go back to school · Land a better job</p></div>
           <div className="card pad track t-coral"><h3>Business & Future Skills</h3><p>Start a business · Build AI and digital skills</p></div>
         </div>
-        <div className="center"><a className="btn lg" href="#join" onClick={e => { e.preventDefault(); document.getElementById('join')?.scrollIntoView({ behavior: 'smooth' }) }}>Start my journey <ArrowRight size={18} /></a></div>
+        <div className="center"><a className="btn lg" href="#join" onClick={e => { e.preventDefault(); goToJoin() }}>Start my journey <ArrowRight size={18} /></a></div>
       </section>
       <section className="section trust">
         <ShieldCheck size={28} />
@@ -211,7 +229,7 @@ export function Legal({ kind }: { kind: 'privacy' | 'terms' }) {
         <ul><li><b>Export:</b> download everything in your plan from Profile → Your data.</li><li><b>Delete:</b> permanently delete your account and data from Profile → Your data.</li><li><b>Preferences:</b> change email choices and leaderboard visibility at any time.</li></ul>
         <h2>Important</h2>
         <p>Do not enter patient information or other people’s confidential information anywhere in the app. CareerBridge Journey is intended for adults and for students aged 16 and over.</p>
-        <h2>Contact</h2><p>Questions or requests: signed-in members can use Profile → Contact us.</p>
+        <h2>Contact</h2><p>Questions or requests: signed-in members can use Profile → Contact us.{SUPPORT_EMAIL && <> Anyone can also email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</>}</p>
       </> : <>
         <h1>Terms of Use</h1><p className="muted">Effective November 19, 2026</p>
         <p>By creating an account you agree to these terms.</p>
