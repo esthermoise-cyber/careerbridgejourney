@@ -3,11 +3,13 @@ import { ArrowLeft, Flag, Heart, MoreHorizontal, Send, Trash2, UserX, Users } fr
 import { useApp } from '../lib/store'
 import { Avatar, Empty, ErrorNote, Modal, PageHead } from '../components/ui'
 import { CIRCLES, POST_KINDS, languageIssue, type PostKind } from '../data/community'
+import { pathwayById } from '../data/pathways'
 import { ago } from '../lib/progress'
 import type { Post } from '../lib/types'
 
 export default function Community() {
-  const { api, profile, toast, admin } = useApp()
+  const { api, profile, toast, admin, ws } = useApp()
+  const myPath = pathwayById(ws.pathwayId)?.name
   const [counts, setCounts] = useState<Record<string, number>>({})
   const [mine, setMine] = useState<string[] | null>(null)
   const [cid, setCid] = useState('')
@@ -48,9 +50,9 @@ export default function Community() {
     <>
       <PageHead eyebrow="Connect" title="Community Circles" sub="You are not doing this alone. Join the circles that match your journey." />
       <ErrorNote>{err}</ErrorNote>
-      <div className="grid2">{CIRCLES.map(c => { const j = mine?.includes(c.id); return (
+      <div className="grid2">{[...CIRCLES].sort((a, b) => Number(b.name === myPath) - Number(a.name === myPath)).map(c => { const j = mine?.includes(c.id); return (
         <article key={c.id} className="card pad circle" style={{ borderTopColor: c.color }}>
-          <div className="card-head"><h3>{c.name}</h3>{j && <span className="pill good">Joined</span>}</div>
+          <div className="card-head"><h3>{c.name}</h3>{j ? <span className="pill good">Joined</span> : c.name === myPath && <span className="pill soft">Your pathway</span>}</div>
           <p className="muted">{c.blurb}</p>
           <div className="row between"><span className="muted tiny"><Users size={14} /> {counts[c.id] ?? 0} member{(counts[c.id] ?? 0) === 1 ? '' : 's'}</span>
             <div className="row">{!j && <button className="btn ghost sm" disabled={mine === null} onClick={() => void toggleJoin(c.id, true)}>Join</button>}<button className="btn sm" onClick={() => setCid(c.id)}>Open</button></div></div>

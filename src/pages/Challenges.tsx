@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { useApp } from '../lib/store'
 import { Avatar, Bar, Check as CheckBox, PageHead } from '../components/ui'
 import { CHALLENGES } from '../data/community'
+import { pathwayById } from '../data/pathways'
 import { LEVELS, badges, challengeDone, level, points } from '../lib/progress'
 import type { LeaderRow } from '../lib/types'
 
@@ -11,6 +12,9 @@ export default function Challenges() {
   const [tab, setTab] = useState<'challenges' | 'badges' | 'board'>('challenges')
   const [board, setBoard] = useState<LeaderRow[] | null>(null)
   const pts = points(ws), lv = level(pts), bs = badges(ws)
+  const myPath = pathwayById(ws.pathwayId)?.name
+  // Show the challenge that matches the member's pathway first.
+  const list = [...CHALLENGES].sort((a, b) => Number(b.cat === myPath) - Number(a.cat === myPath))
 
   useEffect(() => { if (tab === 'board') api.leaderboard().then(setBoard).catch(() => setBoard([])) }, [tab, api, profile.show_on_leaderboard, profile.points])
 
@@ -26,10 +30,10 @@ export default function Challenges() {
         {(['challenges', 'badges', 'board'] as const).map(t => <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>{t === 'challenges' ? 'Challenges' : t === 'badges' ? `Badges (${bs.filter(b => b.earned).length}/${bs.length})` : 'Leaderboard'}</button>)}
       </div>
 
-      {tab === 'challenges' && <div className="grid2">{CHALLENGES.map(c => {
+      {tab === 'challenges' && <div className="grid2">{list.map(c => {
         const st = ws.challenges[c.id], d = st ? st.done.filter(t => c.tasks.includes(t)).length : 0, complete = challengeDone(ws, c.id)
         return <article key={c.id} className={`card pad challenge${complete ? ' complete' : ''}`}>
-          <div className="card-head"><span className="pill soft">{c.cat}</span><span className="muted tiny">{c.days} days · up to {c.tasks.length * 10 + c.bonus} pts</span></div>
+          <div className="card-head"><span className="row"><span className="pill soft">{c.cat}</span>{c.cat === myPath && <span className="pill good">Your pathway</span>}</span><span className="muted tiny">{c.days} days · up to {c.tasks.length * 10 + c.bonus} pts</span></div>
           <h3>{c.name}</h3><p className="muted">{c.desc}</p>
           {!st ? <button className="btn" onClick={() => { update(w => { w.challenges[c.id] = { joinedAt: new Date().toISOString(), done: [] } }); toast(`You joined ${c.name}`) }}>Join challenge</button> : <>
             <div className="match"><Bar pct={Math.round((d / c.tasks.length) * 100)} /><b>{d}/{c.tasks.length}</b></div>
